@@ -10,7 +10,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v3
+      - uses: actions/checkout@v5
       - name: Create .env from secrets
         run: |
           echo "APP_MESSAGE=${{ secrets.APP_MESSAGE }}" >> .env
