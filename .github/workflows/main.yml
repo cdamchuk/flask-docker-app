@@ -1,0 +1,21 @@
+name: Flask CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      - name: Create .env from secrets
+        run: |
+          echo "APP_MESSAGE=${{ secrets.APP_MESSAGE }}" >> .env
+          echo "APP_HEALTH=${{ secrets.APP_HEALTH }}" >> .env
+      - name: Build and run Docker container
+        run: docker compose up --build -d
+      - name: Check .env
+        run: cat .env
